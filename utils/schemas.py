@@ -1,7 +1,15 @@
 from pydantic import BaseModel
 
 class GetUser(BaseModel):
-    pass
+    id: int
+
+class LoginUser(BaseModel):
+    email: str
+    password: str
+
+class RespUser(BaseModel):
+    id: int
+    name: str
 
 class CreateUser(BaseModel):
     name: str

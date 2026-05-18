@@ -7,7 +7,7 @@ from db.database import get_session
 
 router = APIRouter(prefix="/cards", tags=["Cards"])
 
-@router.get("/", response_model=RespCards)
+@router.get("/", response_model=list[RespCards])
 async def get_cards(get_cards: GetCards = Depends(), db: AsyncSession = Depends(get_session)): 
     query = select(Cards).where(Cards.catalog_id == get_cards.catalog_id) 
     result = await db.execute(query)
@@ -23,7 +23,7 @@ async def change_card(card: ChangeCard, db: AsyncSession = Depends(get_session))
 
     update_card = card.model_dump(exclude_unset=True, exclude={"id"})
 
-    for key, var in update_card:
+    for key, var in update_card.items():
         setattr(db_card, key, var)
 
     await db.commit()
@@ -43,7 +43,7 @@ async def add_card(card: CreateCard, db: AsyncSession = Depends(get_session)):
 
     return {"status": "succes"}
 
-@router.post("delete-card")
+@router.post("/delete-card")
 async def delete_card(card: DeleteCard, db: AsyncSession = Depends(get_session)):
     query = select(Cards).where(Cards.id == card.id)
     result = await db.execute(query)
