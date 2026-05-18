@@ -31,10 +31,8 @@ class Cards(Base):
     __tablename__="cards"
 
     catalog_id: Mapped[int] = mapped_column(ForeignKey("catalogs.id", ondelete="CASCADE"))
-    picture: Mapped[str | None] = mapped_column()
     source_text: Mapped[str] = mapped_column()
     target_text: Mapped[str] = mapped_column()
     description: Mapped[str] = mapped_column()
-    sound: Mapped[str | None] = mapped_column()
 
     catalog: Mapped[Catalogs] = relationship(back_populates="cards") 
