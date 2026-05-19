@@ -23,7 +23,7 @@ async def login_user(user: LoginUser, db: AsyncSession = Depends(get_session)):
                 status_code=HTTP_401_UNAUTHORIZED
                 )
     
-    return {"status": "succes"}
+    return {"status": "succes", "user_id": db_user.id, "name": db_user.name}
 
 
 @router.post("/add-user")
@@ -34,6 +34,7 @@ async def add_user(user: CreateUser, db: AsyncSession = Depends(get_session)):
             password=user.password
             )
     db.add(new_user)
+    await db.flush()
     await db.commit()
 
-    return {"status": "succes"}
+    return {"status": "succes", "user_id": new_user.id}

@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
@@ -16,6 +17,10 @@ async def lifespan(app: FastAPI):
     
 app = FastAPI(lifespan=lifespan)
 
+origins = [
+    "http://localhost:5173"
+]
+
 @app.exception_handler(SQLAlchemyError)
 async def db_exception(request: Request, ex: SQLAlchemyError):
     logger.error(f"error: {ex}")
@@ -27,6 +32,13 @@ async def db_exception(request: Request, ex: SQLAlchemyError):
                 "database error": str(ex)
                 }
             )
+app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_credentials=True,
+        allow_headers=["*"],
+        allow_methods=["*"]
+        )
 
 app.include_router(users_router)
 app.include_router(catalogs_router)

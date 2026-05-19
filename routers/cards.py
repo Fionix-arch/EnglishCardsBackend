@@ -15,7 +15,7 @@ async def get_cards(get_cards: GetCards = Depends(), db: AsyncSession = Depends(
 
     return cards
 
-@router.patch("/change-card")
+@router.post("/change-card")
 async def change_card(card: ChangeCard, db: AsyncSession = Depends(get_session)):
     query = select(Cards).where(Cards.id == card.id)
     result = await db.execute(query)
